@@ -1,22 +1,22 @@
 {
   "schema_version": 2,
-  "catalog_version": 3,
+  "catalog_version": 4,
   "min_bettermeb_version": "3.2.0",
-  "published_at": "2026-12-05T11:56:39Z",
-  "plugin_count": 3,
-  "content_sha256": "e01e8f84fadaf9dc7537d0b7f3c82acbf13f8f628df22e7667968e87096c75ae",
+  "published_at": "2026-12-06T13:07:26Z",
+  "plugin_count": 4,
+  "content_sha256": "9075d1addff42b21791b0a99fe439954dc5d9bd0d486c5ef397456c07934f56b",
   "files": {
     "catalog.tsv": {
-      "sha256": "26ffe32016e975bc755befe26cd8ada046a5de0f10fdf47c8b47dd29049655f1",
-      "size_bytes": 793
+      "sha256": "31cfabba4730fadcbd1ad37439700b56b525d515e72571ef5040a679fa7a1a10",
+      "size_bytes": 1103
     },
     "index.json": {
-      "sha256": "1c0e53bf981639433d887df72034aca1d24ab0380da97ea5d7b2af8dcb573632",
-      "size_bytes": 2887
+      "sha256": "9181710a3229d0bd7986674f60ba556b9b8379b43b69f4e87b6fbf5819a4183d",
+      "size_bytes": 3682
     },
     "catalog-snapshot.tar.gz": {
-      "sha256": "0c9fb2cb23c0f1e3ea95f9855513301c2529a0001b81cd55e2a6f322574e08ff",
-      "size_bytes": 1731
+      "sha256": "01f12c613e1839d9eec573094855b97ab9197d4902fadf28636be4c22ef70151",
+      "size_bytes": 2160
     }
   }
 }

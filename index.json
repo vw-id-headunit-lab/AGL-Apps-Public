@@ -70,8 +70,26 @@
       "author": {
         "name": "兔"
       }
+    },
+    {
+      "id": "carlife-fullscreen",
+      "name": "CarLife 全屏",
+      "category": "界面增强",
+      "version": "0.1.0",
+      "icon": "box",
+      "description": "CarLife 投屏铺满整屏并隐藏侧栏，退出自动恢复。",
+      "details": "作者元宝。运行时注入 HMI，不改原厂文件；已验证 ID.3 S2995。已知问题：分辨率非 1:1、快速进出偶发错位、其它 bug 未发现，欢迎一起研究。",
+      "supported_system_versions": [
+        "2995"
+      ],
+      "download_url": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/840937638",
+      "sha256": "399c74c5b6c26875186c3d56d8d4bb744808d2cb1d07564b8d7bc0450082850e",
+      "size_bytes": 10575,
+      "author": {
+        "name": "元宝"
+      }
     }
   ],
-  "catalog_version": 3,
-  "updated_at": "2026-12-05T11:56:39Z"
+  "catalog_version": 4,
+  "updated_at": "2026-12-06T13:07:26Z"
 }
