@@ -91,6 +91,9 @@
       "author": {
         "name": "元宝"
       },
+      "sponsor": {
+        "qr_code_url": "https://raw.githubusercontent.com/vw-id-headunit-lab/AGL-Apps-Public/main/plugins/carlife-fullscreen/assets/sponsor.jpg"
+      },
       "min_bettermeb_version": "3.2.6",
       "update_activation": "hmi_restart",
       "update_restart_reason": "更新后重启 HMI，清除旧版已加载的 Agent。"
@@ -114,6 +117,6 @@
       }
     }
   ],
-  "catalog_version": 8,
-  "updated_at": "2026-12-07T08:57:18Z"
+  "catalog_version": 9,
+  "updated_at": "2026-12-07T11:53:24Z"
 }
