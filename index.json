@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repository": "AGL Apps Public",
   "min_bettermeb_version": "3.2.0",
-  "release_asset_mirror": "https://release-assets.githubusercontent.com",
+  "release_asset_mirror": "https://assets.nullying.com",
   "plugins": [
     {
       "id": "auto-day-night",
@@ -16,7 +16,7 @@
         "2995",
         "3001"
       ],
-      "download_url": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/836491561",
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/836491561",
       "sha256": "e32e980b68ee3e1601691b49eb2181e7584c0faaa2d1db1321f580de78a9dd84",
       "size_bytes": 4026123,
       "author": {
@@ -38,7 +38,7 @@
         "2995",
         "3001"
       ],
-      "download_url": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/836491789",
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/836491789",
       "sha256": "c77ec4eb162d10bdef666138ba0d112bbd6d7f0434906113189b4745c2c2cf0e",
       "size_bytes": 2853418,
       "author": {
@@ -64,7 +64,7 @@
         "2995",
         "3001"
       ],
-      "download_url": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/834954024",
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/834954024",
       "sha256": "6e1cbfe263412af674077edf2cb96d11e35b2aaddb8ef365a60e056008faf7bd",
       "size_bytes": 6753965,
       "author": {
@@ -85,7 +85,7 @@
         "2995",
         "3001"
       ],
-      "download_url": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/841103043",
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/841103043",
       "sha256": "e1312352e75bbf57b1ce3c635c34a544579416a6ada6d27d9930b003c7f89c6a",
       "size_bytes": 16166,
       "author": {
@@ -96,6 +96,6 @@
       "update_restart_reason": "更新后重启 HMI，清除旧版已加载的 Agent。"
     }
   ],
-  "catalog_version": 5,
-  "updated_at": "2026-12-06T13:45:48Z"
+  "catalog_version": 6,
+  "updated_at": "2026-12-07T07:17:59Z"
 }
