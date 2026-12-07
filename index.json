@@ -75,7 +75,7 @@
       "id": "carlife-fullscreen",
       "name": "CarLife 全屏",
       "category": "界面增强",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "icon": "box",
       "description": "CarLife 投屏按实际屏幕全屏显示并隐藏侧栏，退出恢复。",
       "details": "作者元宝。支持2961、2978、2995、3001的指定HMI，按原厂JAR摘要核验；2995旧版作者实车验证，其余及新版实车待验。需BetterMEB 3.2.6+，更新需重启HMI；视频清晰度和触摸映射仍需实车确认。",
@@ -85,9 +85,9 @@
         "2995",
         "3001"
       ],
-      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/841103043",
-      "sha256": "e1312352e75bbf57b1ce3c635c34a544579416a6ada6d27d9930b003c7f89c6a",
-      "size_bytes": 16166,
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/844601023",
+      "sha256": "b5c186b8484bff4d444e4e2d9842b5fdecf881f4ed2fbcb3b9fd559767946441",
+      "size_bytes": 16595,
       "author": {
         "name": "元宝"
       },
@@ -96,6 +96,6 @@
       "update_restart_reason": "更新后重启 HMI，清除旧版已加载的 Agent。"
     }
   ],
-  "catalog_version": 6,
-  "updated_at": "2026-12-07T07:17:59Z"
+  "catalog_version": 7,
+  "updated_at": "2026-12-07T08:27:22Z"
 }
