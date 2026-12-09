@@ -133,8 +133,26 @@
       "author": {
         "name": "jackyyc"
       }
+    },
+    {
+      "id": "carlife-autoconnect",
+      "name": "CarLife 自动连接",
+      "category": "操作增强",
+      "version": "0.1.1",
+      "icon": "box",
+      "description": "手机发起无线 CarLife 后，车机自动连接。",
+      "details": "作者 jackyyc。适配 ID.6 X S2995，需连接车机热点与蓝牙。默认关闭自启，BetterMEB 实车待验证。",
+      "supported_system_versions": [
+        "2995"
+      ],
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/853572496",
+      "sha256": "4d834cf4fccdfbebabad3545140ba24290c7305cac0694663028308471fd35a9",
+      "size_bytes": 8901,
+      "author": {
+        "name": "jackyyc"
+      }
     }
   ],
-  "catalog_version": 10,
-  "updated_at": "2026-12-09T03:29:23Z"
+  "catalog_version": 11,
+  "updated_at": "2026-12-09T03:45:14Z"
 }
