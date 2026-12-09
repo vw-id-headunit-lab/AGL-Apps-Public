@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "wheel-keys",
+  "version": "0.5.1",
+  "type": "bettermeb",
+  "author": {
+    "name": "西瓜"
+  },
+  "supportedSystemVersions": [
+    "2995"
+  ]
+}
