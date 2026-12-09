@@ -233,6 +233,74 @@ jobs:
           retention-days: 14
           compression-level: 0
 
+  ok-trip-reset:
+    name: Build OK Trip Reset for SW2995
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.23.12'
+          cache: false
+      - name: Check gesture and reset behavior
+        working-directory: plugins/ok-trip-reset
+        run: |
+          go test -race ./...
+          go vet ./...
+          sh -n run.sh
+          sh -n cleanup.sh
+      - name: Build and verify installable package
+        run: |
+          python3 -B plugins/ok-trip-reset/build.py --output "$RUNNER_TEMP/ok-trip-reset-build"
+          python3 -B plugins/ok-trip-reset/verify_package.py "$RUNNER_TEMP/ok-trip-reset-build/"*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ok-trip-reset-sw2995
+          path: |
+            ${{ runner.temp }}/ok-trip-reset-build/*.tar.gz
+            ${{ runner.temp }}/ok-trip-reset-build/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  carlife-autoconnect:
+    name: Build CarLife AutoConnect for SW2995
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check catalog and CarLife lifecycle
+        run: |
+          python3 tools/plugin-release.py check-catalog
+          python3 -B -m unittest discover -s plugins/carlife-autoconnect/tests -v
+          for script in plugins/carlife-autoconnect/run.sh plugins/carlife-autoconnect/cleanup.sh plugins/carlife-autoconnect/bin/*; do
+            sh -n "$script" || exit 1
+          done
+      - name: Build and verify installable package
+        run: |
+          python3 -B plugins/carlife-autoconnect/build.py --output "$RUNNER_TEMP/carlife-autoconnect-build"
+          python3 -B plugins/carlife-autoconnect/verify_package.py "$RUNNER_TEMP/carlife-autoconnect-build/"*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: carlife-autoconnect-sw2995
+          path: |
+            ${{ runner.temp }}/carlife-autoconnect-build/*.tar.gz
+            ${{ runner.temp }}/carlife-autoconnect-build/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   wheel:
     name: Build Wheel Keys for SW2995
     runs-on: ubuntu-latest
@@ -274,7 +342,7 @@ jobs:
 
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, smartlight, nsport, carlife, steering, wheel]
+    needs: [build, smartlight, nsport, carlife, steering, ok-trip-reset, carlife-autoconnect, wheel]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
