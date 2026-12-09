@@ -12,6 +12,7 @@
 | [日夜自动模式](plugins/auto-day-night/README.md) | 0.2.6 | 2995、3001（实验） | 跟随原厂日夜信号切换主题，默认 0.5 秒渐变、3 分钟自动切换间隔，可手动选择日间或夜间。 |
 | [N-SPORT 电子声浪](plugins/nsport-studio/README.md) | 1.0.6 | 2961、2995、3001（实验） | 五种发动机音色、Web 控制台与原生界面；默认关闭自启和播放。 |
 | [方向盘按键增强](plugins/steering-key-enhance/README.md) | 1.0.0 | 2995 | 语音键接听/挂断与语音助手选择，OK 键控制 CarLife 播放/暂停；默认关闭自启，BetterMEB 安装包实车待验。 |
+| [OK 触摸重置里程](plugins/ok-trip-reset/README.md) | 0.1.0 | 2995 | 轻触 OK 后抬手，清零小仪表当前显示的「自启动起」或「累计」。保留原厂短按，默认关闭自启。 |
 
 插件的具体操作、作者信息和验证范围见各自说明。3001 为实验适配，N-SPORT 实车音频仍待验证。
 
@@ -27,6 +28,7 @@
 - 日夜自动模式：`plugins/auto-day-night/manifest.json`。
 - N-SPORT：`plugins/nsport-studio/manifest.json`。
 - 方向盘按键增强：`plugins/steering-key-enhance/manifest.json`。
+- OK 触摸重置里程：`plugins/ok-trip-reset/manifest.json`。
 
 安装包保存在独立的 `package-assets` 分支，下载描述绑定固定提交及真实 SHA-256。目录 `catalog-vN` 包含 `catalog.tsv`、`index.json`、`catalog-release.json`、`catalog-snapshot.tar.gz` 和 `SHA256SUMS`，标签指向无源码祖先的 `catalog-assets` 分支。发布配置见 [catalog-publish.json](catalog-publish.json)。已发布版本的安装包不覆盖。
 
