@@ -7,6 +7,7 @@ package main
 //   轻碰窗口跟随 holdms（不再固定 600ms，否则 600~holdms 之间是死区）
 
 import (
+	"flag"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -30,6 +31,16 @@ var noShortIDs = map[string]bool{"fc1up": true, "fc1down": true}
 
 // 电容触摸区：只接受设备升级后的按下态，搭手/余电（touched）不算。
 var strictIDs = map[string]bool{"fc1": true}
+
+// 电容触摸区（MODE / PTT / 滑条）：手指按住不放时，设备状态机会反复循环
+// touched → pressedNormal → longPressNormal1 → touched，中间还会闪过几十毫秒的
+// noState。若逐帧判定，一次按压会被切成多次“长按”，动作也跟着重复触发。
+// 这些键改为按“触点段”判定：段由 pressedNormal 开启，段内 touched 不打断，
+// noState 连续 -cap-release 毫秒才认为松手。
+var capIDs = map[string]bool{"fc1": true, "fc2": true, "fc1up": true, "fc1down": true}
+
+// flagCapRelease 松手判定窗口：noState 连续这么久才算真松手；0 关闭，回到逐帧旧行为。
+var flagCapRelease = flag.Int("cap-release", 600, "电容触摸区（MODE/PTT）松手判定：noState 连续多少毫秒才算真松手（0=关闭该判定）")
 
 type kmBinding struct {
 	Hold   string `json:"hold"`
@@ -66,6 +77,8 @@ type keyState struct {
 	lastUp    time.Time
 	pending   bool // 等第二次轻触，用来区分双击
 	lastAct   string
+	presence  bool      // 电容区：触点段是否仍在（段内 touched 不打断）
+	nostateAt time.Time // 电容区：noState 从何时开始
 }
 
 var (
@@ -113,6 +126,36 @@ func heldFor(id string, snap keySnap, names map[string]string) bool {
 	return isPress(state)
 }
 
+var capLogOnce sync.Once
+
+// capHeld 电容区的“按着”判定：以触点段为单位，段内循环不重开新的一次按压。
+func capHeld(id string, state *keyState, snap keySnap, names map[string]string, now time.Time) bool {
+	capLogOnce.Do(func() {
+		logf("[键位] 电容区判定 cap-release=%dms：一次按压只触发一次", *flagCapRelease)
+	})
+	node := names[id]
+	raw, ok := snap[node]
+	if !ok {
+		return state.presence
+	}
+	release := time.Duration(*flagCapRelease) * time.Millisecond
+	if raw == "" || raw == "nostate" {
+		if state.nostateAt.IsZero() {
+			state.nostateAt = now
+		}
+		if release <= 0 || now.Sub(state.nostateAt) >= release {
+			state.presence = false
+		}
+		return state.presence
+	}
+	state.nostateAt = time.Time{}
+	// 段只能由设备自己升级出来的按下态开启，手蹭一下的 touched 不启动。
+	if isStrictPress(raw) {
+		state.presence = true
+	}
+	return state.presence
+}
+
 // handleTriggers 每个轮询周期调用一次。
 func handleTriggers(km *kmFile, prev, cur keySnap, names map[string]string, now time.Time) {
 	okDown := heldFor("ok", cur, names)
@@ -122,9 +165,12 @@ func handleTriggers(km *kmFile, prev, cur keySnap, names map[string]string, now 
 		if node == "" {
 			continue
 		}
-		held := heldFor(id, cur, names)
-		binding := km.binding(id)
 		state := stateFor(id)
+		held := heldFor(id, cur, names)
+		if capIDs[id] && *flagCapRelease > 0 {
+			held = capHeld(id, state, cur, names, now)
+		}
+		binding := km.binding(id)
 
 		if held && !state.down {
 			state.down = true
@@ -157,6 +203,10 @@ func handleTriggers(km *kmFile, prev, cur keySnap, names map[string]string, now 
 
 		if !held && state.down {
 			state.down = false
+			// 电容区只认“按住段触发一次”，段尾的时长含松手去抖，不再补轻触/双击。
+			if capIDs[id] && *flagCapRelease > 0 {
+				continue
+			}
 			duration := now.Sub(state.downAt)
 			if state.firedHold || noShortIDs[id] {
 				continue
