@@ -1,0 +1,68 @@
+{
+  "enabled": true,
+  "feedback": false,
+  "keys": {
+    "viewleft": {
+      "hold": "dm.comfort",
+      "holdms": 1000,
+      "double": "none",
+      "short": "none"
+    },
+    "viewright": {
+      "hold": "dm.sport",
+      "holdms": 1000,
+      "double": "none",
+      "short": "none"
+    },
+    "ok": {
+      "hold": "media.playpause",
+      "holdms": 600,
+      "double": "none",
+      "short": "none"
+    },
+    "prev": {
+      "hold": "media.prev",
+      "holdms": 800,
+      "double": "none",
+      "short": "none"
+    },
+    "next": {
+      "hold": "media.next",
+      "holdms": 800,
+      "double": "none",
+      "short": "none"
+    },
+    "fc1": {
+      "hold": "media.playpause",
+      "holdms": 300,
+      "double": "none",
+      "short": "volume.up"
+    },
+    "fc2": {
+      "hold": "none",
+      "holdms": 0,
+      "double": "none",
+      "short": "none"
+    }
+  },
+  "sequences": {
+    "ll": "dm.eco",
+    "lr": "none",
+    "rl": "none",
+    "rr": "dm.custom"
+  },
+  "scenes": {
+    "commute": {
+      "label": "通勤",
+      "actions": ["dm.comfort", "volume.down"]
+    },
+    "blast": {
+      "label": "撒野",
+      "actions": ["dm.sport", "volume.up"]
+    },
+    "quiet": {
+      "label": "静听",
+      "actions": ["dm.eco", "volume.down"]
+    }
+  }
+}
