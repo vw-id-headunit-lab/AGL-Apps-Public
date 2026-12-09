@@ -151,8 +151,26 @@
       "author": {
         "name": "jackyyc"
       }
+    },
+    {
+      "id": "bench-console",
+      "name": "控制台",
+      "category": "界面增强",
+      "version": "1.0.3",
+      "icon": "box",
+      "description": "在应用网格加入控制台入口，USB 键盘输入命令并查看回显。",
+      "details": "与红绿灯插件共存；纯运行时注入，停止后恢复；支持 3001，安装后需启动。",
+      "supported_system_versions": [
+        "3001"
+      ],
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/853845447",
+      "sha256": "bb9a7bc478bb302004ea7cd38ad0cac6e13bd7545544887b7e3bd5c264343838",
+      "size_bytes": 25359,
+      "author": {
+        "name": "Kingman"
+      }
     }
   ],
-  "catalog_version": 11,
-  "updated_at": "2026-12-09T03:45:14Z"
+  "catalog_version": 12,
+  "updated_at": "2026-12-09T05:15:46Z"
 }
