@@ -52,10 +52,11 @@ def build_engine(go: str, target: Path) -> bytes:
     data = target.read_bytes()
     if data[:4] != b"\x7fELF":
         raise ValueError("bin/okkey 不是 ELF")
+    # EI_CLASS=2（ELF64）、EI_DATA=1（小端）在偏移 4/5；e_machine 在 18/19。
+    if data[4:6] != b"\x02\x01":
+        raise ValueError("bin/okkey 不是 ELF64 小端")
     if int.from_bytes(data[18:20], "little") != ELF_MACHINE_AARCH64:
         raise ValueError("bin/okkey 不是 aarch64")
-    if data[16:18] != b"\x02\x01":
-        raise ValueError("bin/okkey 不是 ELF64 小端")
     return data
 
 

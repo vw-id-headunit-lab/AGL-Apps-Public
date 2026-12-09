@@ -54,7 +54,7 @@ def validate(path: Path) -> dict:
             raise ValueError(f"{name}: 权限 {mode:o}，应为 {want:o}")
 
     engine = entries["bin/okkey"]
-    if engine[:4] != b"\x7fELF" or engine[16:18] != b"\x02\x01":
+    if engine[:4] != b"\x7fELF" or engine[4:6] != b"\x02\x01":
         raise ValueError("bin/okkey 不是 ELF64 小端")
     if int.from_bytes(engine[18:20], "little") != ELF_MACHINE_AARCH64:
         raise ValueError("bin/okkey 不是 aarch64")

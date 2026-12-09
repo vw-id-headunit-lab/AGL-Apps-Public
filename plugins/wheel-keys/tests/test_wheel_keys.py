@@ -35,7 +35,7 @@ def engine_actions() -> set[str]:
     """从 actions.go 的 switch 分支抽出引擎真正认得动作。"""
     text = (ROOT / "source/okkey/actions.go").read_text(encoding="utf-8")
     names: set[str] = set()
-    for block in re.findall(r'case (.*?):\n', text):
+    for block in re.findall(r"case (.*?):\n", text):
         for literal in re.findall(r'"([a-z.]+)"', block):
             names.add(literal)
     return names
@@ -99,9 +99,8 @@ class KeymapTest(unittest.TestCase):
     def test_engine_args_is_one_line_flags(self) -> None:
         args = (ROOT / "engine.args").read_text(encoding="utf-8").split()
         self.assertEqual(args[0], "-keys")
-        pairs = args[1].split(",")
-        for pair in pairs:
-            self.assertRegex(pair, r"^[a-z]+=[A-Za-z0-9_]+$")
+        for pair in args[1].split(","):
+            self.assertRegex(pair, r"^[a-z][a-z0-9]*=[A-Za-z0-9_]+$")
 
 
 class ManagerTest(unittest.TestCase):
@@ -127,17 +126,17 @@ class PackageTest(unittest.TestCase):
         go = shutil.which("go")
         if not go:
             self.skipTest("没有 go，构建回归交给 CI")
-        python = sys.executable
+        current = (ROOT / "manifest.json").read_text(encoding="utf-8")
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary) / "build"
             subprocess.run(
-                [python, "-B", str(ROOT / "build.py"), "--output", str(output), "--go", go],
+                [sys.executable, "-B", str(ROOT / "build.py"), "--output", str(output), "--go", go],
                 check=True,
                 cwd=ROOT,
             )
             package = next(output.glob("*.tar.gz"))
             report = verify_package.validate(package)
-            self.assertEqual(report["version"], json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["version"])
+            self.assertEqual(report["version"], json.loads(current)["version"])
             self.assertIn("bin/okkey", report["files"])
 
 
