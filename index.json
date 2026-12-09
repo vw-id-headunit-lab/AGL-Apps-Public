@@ -115,8 +115,26 @@
       "author": {
         "name": "svw-skoda"
       }
+    },
+    {
+      "id": "ok-trip-reset",
+      "name": "OK 触摸重置里程",
+      "category": "方向盘工具",
+      "version": "0.1.0",
+      "icon": "trip",
+      "description": "轻触方向盘 OK 后抬手，清零当前显示的里程统计。",
+      "details": "由 jackyyc 提供，实车验证 ID.6 X 中国版 ICAS3 S2995（HCN1.1.134）。保留原厂 OK 短按，仅在车辆静止且显示「自启动起」或「累计」时清零；依赖已有 QNX 读取桥接，默认关闭自启。",
+      "supported_system_versions": [
+        "2995"
+      ],
+      "download_url": "https://vw.nullying.com/repos/vw-id-headunit-lab/AGL-Apps-Public/releases/assets/853526593",
+      "sha256": "6de1be31a5cd4c0c68ef35b31d975053ed3523461d8bcaee5962d3286ec6ddb2",
+      "size_bytes": 3834805,
+      "author": {
+        "name": "jackyyc"
+      }
     }
   ],
-  "catalog_version": 9,
-  "updated_at": "2026-12-07T11:53:24Z"
+  "catalog_version": 10,
+  "updated_at": "2026-12-09T03:29:23Z"
 }
