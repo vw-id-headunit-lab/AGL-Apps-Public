@@ -1,4 +1,4 @@
-# 方向盘自定义按键（wheel-keys）0.5.0
+# 方向盘自定义按键（wheel-keys）0.5.1
 
 BetterMEB 受管进程插件：把方向盘上原厂没有定义的功能键（长按 / 双击 / 连按序列 / 一键场景）接到车机本机接口，
 不接管 CAN、不改原厂映射表、不建开机钩子。停掉插件，方向盘立刻回到原厂行为。
@@ -37,7 +37,7 @@ tests/               结构与构建回归（stdlib only）
 
 ## 安装
 
-BetterMEB Web 本地上传 `wheel-keys-0.5.0.tar.gz`，手动启动；**完成菜单与按键验收后再开自启**。
+BetterMEB Web 本地上传 `wheel-keys-0.5.1.tar.gz`，手动启动；**完成菜单与按键验收后再开自启**。
 插件不改默认启动，不碰 `system/vendor/boot`。
 
 前置条件：车机已 root（可读写 `/data`）；`/data/work/carnet/adb` 存在时音量与部分媒体动作才可用，缺失时媒体动作仍可走车机本机 HTTP。
@@ -75,6 +75,21 @@ BetterMEB Web 本地上传 `wheel-keys-0.5.0.tar.gz`，手动启动；**完成�
 拿不准时：把 `engine.args` 临时改成 `-monitor`，引擎会把每帧全部键值与状态写进 `engine.log`，按一下方向盘就知道真名。
 `-dry-run` / `-observe` 可以让动作只记日志不执行。
 
+### 电容触摸区（MODE / PTT / 滑条）
+
+2995 的 MODE 触摸区与 PTT 键是电容区，手指按住不放时设备状态机会反复循环
+`touched → pressedNormal → longPressNormal1 → touched`，中间还会闪过 100~200 ms 的 `noState`。
+逐帧判定会把一次按压切成多次长按（2026-12-09 实车采集：一次 6 秒按压被切成 4 次）。
+
+因此 `fc1` / `fc2` / `fc1up` / `fc1down` 改为按「触点段」判定：
+
+- 触点段只能由 `pressedNormal` / `longPressNormal` 开启，手蹭过去的 `touched` 不启动，避免打方向时误触；
+- 段内循环的 `touched` 不打断，段尾只触发一次长按动作；
+- `noState` 必须连续 `-cap-release` 毫秒（默认 600）才算真松手；
+- 这些键不做轻触 / 双击判定（段尾时长含松手去抖，判不准）。
+
+关掉这套判定用 `-cap-release 0`，回到逐帧旧行为。
+
 ## 验证范围
 
 | 项 | 结果 |
@@ -82,7 +97,9 @@ BetterMEB Web 本地上传 `wheel-keys-0.5.0.tar.gz`，手动启动；**完成�
 | 引擎源码编译（linux/arm64 `CGO_ENABLED=0`）+ `go vet` | 通过 |
 | 包内条目、权限、ELF、摘要（`verify_package.py`） | 通过 |
 | 生命周期（ready / SIGTERM / 重复 cleanup / 单实例锁） | 开发机生命周期回归通过 |
-| 2995 实车按键与动作 | **未验证**（本版本首次把引擎收进插件，需实车验收） |
+| 电容区（MODE / PTT）一次按压一次触发 | 2026-12-09 实车 dry-run 通过（修复前一次 6 秒按压被切成 4 次） |
+| 2995 实车手势判定（OK / ◀ / ▶ / MODE / PTT） | 实车 dry-run 通过，键名无需重新标定 |
+| 2995 实车真动作（切歌 / 音量 / 驾驶模式） | **未验证**（仍为 dry-run，动作通道待真人验收） |
 | 3001 | 未验证 |
 
 本版本不含 0.4.x 的原生设置页（Java Agent + 菜单 + 页面）。原因：那部分需要原厂 HMI JAR 作为编译输入，

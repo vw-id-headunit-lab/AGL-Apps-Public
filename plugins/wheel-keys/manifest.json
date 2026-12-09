@@ -3,9 +3,9 @@
   "id": "wheel-keys",
   "name": "方向盘自定义按键",
   "author": {
-    "name": "兔"
+    "name": "西瓜"
   },
-  "version": "0.5.0",
+  "version": "0.5.1",
   "supported_system_versions": [
     "2995"
   ],
