@@ -252,6 +252,8 @@ def build(package, output):
     args = {
         "http-gateway-patch": [],
         "steering-key-enhance": [],
+        "ok-trip-reset": [],
+        "carlife-autoconnect": [],
         "wheel-keys": [],
     }
     if firmware:
@@ -279,13 +281,21 @@ def build(package, output):
         run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
         for name in ("run.sh", "cleanup.sh", "manager/manager.sh", "daemon/ptt-phone-daemon.sh", "daemon/ok-media-daemon.sh"):
             run("sh", "-n", directory / name)
+    if package.id == "carlife-fullscreen":
+        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
+        run("sh", "-n", directory / "run.sh", directory / "cleanup.sh", directory / "lifecycle.sh")
+    if package.id == "carlife-autoconnect":
+        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
+        for name in ("run.sh", "cleanup.sh", "bin/manager", "bin/watcher", "bin/process"):
+            run("sh", "-n", directory / name)
     if package.id == "wheel-keys":
         run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
         for name in ("run.sh", "cleanup.sh", "manager/manager.sh"):
             run("sh", "-n", directory / name)
-    if package.id == "carlife-fullscreen":
-        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
-        run("sh", "-n", directory / "run.sh", directory / "cleanup.sh", directory / "lifecycle.sh")
+    if package.id == "ok-trip-reset":
+        run("go", "test", "./...", cwd=directory)
+        for name in ("run.sh", "cleanup.sh"):
+            run("sh", "-n", directory / name)
     work = output / "build"
     run(sys.executable, directory / "build.py", *args[package.id], "--output", work)
     if package.id == "auto-day-night":
@@ -297,7 +307,7 @@ def build(package, output):
     if package.id == "ble-tpms":
         run(sys.executable, directory / "tools/verify_package.py", work / package.filename,
             "--report", work / "package-verification.json")
-    if package.id in {"carlife-fullscreen", "steering-key-enhance", "wheel-keys"}:
+    if package.id in {"carlife-fullscreen", "steering-key-enhance", "ok-trip-reset", "carlife-autoconnect", "wheel-keys"}:
         run(sys.executable, "-B", directory / "verify_package.py", work / package.filename)
     return work / package.filename
 
