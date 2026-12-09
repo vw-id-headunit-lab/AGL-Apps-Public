@@ -233,9 +233,48 @@ jobs:
           retention-days: 14
           compression-level: 0
 
+  wheel:
+    name: Build Wheel Keys for SW2995
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.1'
+          cache: false
+      - name: Check catalog, release integration and cap-zone behavior
+        run: |
+          python3 tools/plugin-release.py check-catalog
+          python3 -B tools/test-plugin-release.py
+          python3 -B -m unittest discover -s plugins/wheel-keys/tests -v
+          for script in plugins/wheel-keys/run.sh plugins/wheel-keys/cleanup.sh plugins/wheel-keys/manager/manager.sh; do
+            sh -n "$script"
+          done
+      - name: Build and verify installable package
+        run: |
+          python3 -B plugins/wheel-keys/build.py --output "$RUNNER_TEMP/wheel-build"
+          python3 -B plugins/wheel-keys/verify_package.py "$RUNNER_TEMP/wheel-build/"*.tar.gz
+          (cd "$RUNNER_TEMP/wheel-build" && sha256sum --check *.sha256)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-keys-sw2995
+          path: |
+            ${{ runner.temp }}/wheel-build/*.tar.gz
+            ${{ runner.temp }}/wheel-build/*.sha256
+            ${{ runner.temp }}/wheel-build/build.json
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, smartlight, nsport, carlife, steering]
+    needs: [build, smartlight, nsport, carlife, steering, wheel]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
