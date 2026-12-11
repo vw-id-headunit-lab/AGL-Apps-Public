@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "steering-key-enhance",
   "name": "Steering Key Enhance",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "supported_system_versions": [
     "2995"
   ],

@@ -164,6 +164,16 @@ class SteeringKeyPackageTest(unittest.TestCase):
             self.assertTrue(package.pending)
             self.assertEqual(package.filename, f"steering-key-enhance-{manifest['version']}.tar.gz")
 
+    def test_ok_daemon_resolves_event_ids_at_action_time(self):
+        # keyEvent UUIDs are re-allocated per service boot, so the daemon must
+        # look the current play / playPause id up in the keyEvents catalog.
+        source = (PLUGIN / "daemon/ok-media-daemon.sh").read_text(encoding="utf-8")
+        self.assertNotRegex(source, r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+        self.assertIn("keyEvents/", source)
+        self.assertIn('event_uuid playPause', source)
+        self.assertIn('event_uuid play', source)
+        self.assertIn("keyId", source)
+
     def test_switches_and_shell_syntax(self):
         if not shutil.which("sh"):
             self.skipTest("sh is not available")

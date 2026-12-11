@@ -11,10 +11,10 @@ BetterMEB 进程插件。给方向盘上的两个按键加上原车没有的功�
 | 语音键（PTT） | 空闲，原车界面 | 原车语音 |
 | OK 键 | CarLife 会话正在播放或暂停 | 切换播放 / 暂停 |
 
-实现方式：两个守护进程每 0.3 秒读取一次按键状态接口 `http://[::1]:49611/input/keyStates/`，发现“按下”边沿后再决定动作；同一次物理按键只触发一次，两次触发至少间隔 2 秒。
+实现方式：两个守护进程每 0.3 秒读取一次按键状态接口 `http://[::1]:49611/input/keyStates/`，发现“按下”边沿后再决定动作；同一次物理按键只触发一次，两次触发至少间隔 1 秒（语音键 2 秒）。
 
 - 语音键通话守护：读取 `/phone/calls/` 与 `/smartphoneintegration/calls/`，向 `callStateTransitions` 发送 accept / hangup；并按“是否有通话、CarLife 是否在前台”调整 `speechactivationcontroller` 里各语音助手的 `isClientReady`，从而决定语音键归谁。
-- OK 键媒体守护：仅当投屏会话为 `baiduCarlife` 且有当前播放项时，向 `/smartphoneintegration/keyEvents/<id>` 发送 playPause 或 play，3 秒后回读播放状态确认。
+- OK 键媒体守护：仅当投屏会话为 `baiduCarlife` 且有当前播放项时，向 `/smartphoneintegration/keyEvents/<id>` 发送 playPause 或 play，3 秒后回读播放状态确认。事件 UUID 每次服务启动都会重新分配，所以守护在按键时按 keyId（`playPause` / `play`）从 `/smartphoneintegration/keyEvents/` 目录现查当前 UUID 再发送，不使用固定 UUID——重启 HMI、换车机后不会因为 ID 变化而失效。
 
 ## 适用范围
 
@@ -54,6 +54,7 @@ systemctl daemon-reload
 
 - **OK 键会串扰仪表显示**：按 OK 键时，仪表仍会切换行驶数据页（累计 → 自上次充电起 → 自启动起）。这是原车把 OK 键同时交给了仪表，Linux 侧没有可以关闭它的接口，本插件只能控制投屏的播放 / 暂停，拦不住仪表翻页。缓解办法：把仪表停在导航或驾驶辅助页面，这几页不会被 OK 键切走。
 - OK 键只对百度 CarLife 生效，CarPlay 会话未验证。
+- **OK 键状态偶尔读不到**：有个别时段 `mflOkKeyState` 在按键状态接口里不上报（12 月 5 日中午到 7 日上午持续读不到，7 日中午自行恢复），此期间 OK 键不会触发播放 / 暂停，原因未查明；语音键没有出现同样的问题，同一时段照常工作。
 - 语音键归属靠切换语音助手的就绪状态实现，依赖 HMI 在线；HMI 重启后守护会自动按新状态继续调整。
 - 插件停止时会停止守护，并确认各语音助手恢复为就绪；如果此时 HMI 不在线，则无需恢复，HMI 下次启动即为原厂状态。
 

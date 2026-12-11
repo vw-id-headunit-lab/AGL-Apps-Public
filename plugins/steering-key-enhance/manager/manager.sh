@@ -192,10 +192,19 @@ on_signal() {
 legacy_running() {
   # daemons of the earlier manual deployment (/data/lge/...) must not run next
   # to this plugin: both would answer the same key press
+  # Only a shell that runs a script from the old deployment directories counts
+  # (/data/lge/ptt-phone-daemon, /data/lge/ok-media-daemon). A command line
+  # that merely mentions those names, for example an editor or a diagnostic
+  # shell, must not block the start.
   for f in /proc/[0-9]*/cmdline; do
-    c=$(tr '\000' ' ' < "$f" 2>/dev/null) || continue
+    [ -r "$f" ] || continue
+    c=$(tr '\000' '\n' < "$f" 2>/dev/null) || continue
     case "$c" in *"$PLUGIN_DIR/daemon/"*) continue ;; esac
-    case "$c" in *ptt-phone-daemon*|*ok-media-daemon*) return 0 ;; esac
+    first=$(printf '%s\n' "$c" | head -n 1)
+    case "$first" in */sh|sh|*/bash|bash|*/ash|ash|*/busybox) ;; *) continue ;; esac
+    if printf '%s\n' "$c" | grep -Eq '(^|/)(ptt-phone-daemon|ok-media-daemon)/[^/]*\.sh$'; then
+      return 0
+    fi
   done
   return 1
 }
