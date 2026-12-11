@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "apiVersion": 2,
   "id": "steering-key-enhance",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "bettermeb",
   "author": {
     "name": "svw-skoda"
@@ -10,7 +10,7 @@
   "supportedSystemVersions": [
     "2995"
   ],
-  "sha256": "1c1e7fd8f161fad1364d11d711b67950126717a089adff61a1ca9235f70d6c4f",
-  "downloadUrl": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/contents/packages/steering-key-enhance-1.0.0.tar.gz?ref=c64ff21e39a2dbb490cb9d01e0713067ca00f530",
-  "releaseAssetId": 844659534
+  "sha256": "86eb53dc7e899eac17d36a39d67b6056fed7df9f7cf37cf5281783bd111c44f0",
+  "downloadUrl": "https://api.github.com/repos/vw-id-headunit-lab/AGL-Apps-Public/contents/packages/steering-key-enhance-1.0.1.tar.gz?ref=aa95905cd37800c7a20641ee378e507d7e5d2331",
+  "releaseAssetId": 864113017
 }
