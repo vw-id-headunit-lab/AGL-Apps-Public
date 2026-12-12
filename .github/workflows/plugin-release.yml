@@ -373,9 +373,39 @@ jobs:
           retention-days: 14
           compression-level: 0
 
+  sysmon:
+    name: Build System Monitor for SW3001
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check sysmon package and shell entrypoints
+        run: |
+          python3 tools/plugin-release.py check-catalog
+          python3 -B -m unittest discover -s plugins/sysmon/tests -v
+          sh -n plugins/sysmon/run.sh plugins/sysmon/cleanup.sh plugins/sysmon/hmi/load.sh plugins/sysmon/hmi/collect.sh plugins/sysmon/hmi/qnx_temp.sh plugins/sysmon/hmi/sensors.sh
+      - name: Package checked-in runtime assets and verify
+        run: |
+          python3 -B plugins/sysmon/build.py --output "$RUNNER_TEMP/sysmon-build"
+          python3 -B plugins/sysmon/verify_package.py "$RUNNER_TEMP/sysmon-build/"*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sysmon-sw3001
+          path: |
+            ${{ runner.temp }}/sysmon-build/*.tar.gz
+            ${{ runner.temp }}/sysmon-build/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, smartlight, nsport, carlife, steering, ok-trip-reset, carlife-autoconnect, bench-console, favw-tencent-mycar-fix]
+    needs: [build, smartlight, nsport, carlife, steering, ok-trip-reset, carlife-autoconnect, bench-console, favw-tencent-mycar-fix, sysmon]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

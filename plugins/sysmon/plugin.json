@@ -1,0 +1,16 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "sysmon",
+  "version": "1.0.6",
+  "type": "bettermeb",
+  "author": {
+    "name": "Kingman"
+  },
+  "supportedSystemVersions": [
+    "3001"
+  ],
+  "downloadUrl": "",
+  "sha256": "",
+  "releaseAssetId": 0
+}

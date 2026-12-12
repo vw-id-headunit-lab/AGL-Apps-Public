@@ -255,6 +255,7 @@ def build(package, output):
         "ok-trip-reset": [],
         "carlife-autoconnect": [],
         "favw-tencent-mycar-fix": [],
+        "sysmon": [],
     }
     if firmware:
         args.update({
@@ -276,6 +277,11 @@ def build(package, output):
     if package.id == "bench-console":
         run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
         run("sh", "-n", directory / "run.sh", directory / "cleanup.sh", directory / "hmi/load.sh")
+    if package.id == "sysmon":
+        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
+        run("sh", "-n", directory / "run.sh", directory / "cleanup.sh",
+            directory / "hmi/load.sh", directory / "hmi/collect.sh",
+            directory / "hmi/qnx_temp.sh", directory / "hmi/sensors.sh")
     if package.id == "ble-tpms":
         run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
         run("sh", "-n", directory / "run.sh", directory / "cleanup.sh")
@@ -312,7 +318,7 @@ def build(package, output):
     if package.id == "ble-tpms":
         run(sys.executable, directory / "tools/verify_package.py", work / package.filename,
             "--report", work / "package-verification.json")
-    if package.id in {"carlife-fullscreen", "steering-key-enhance", "ok-trip-reset", "carlife-autoconnect", "bench-console", "favw-tencent-mycar-fix"}:
+    if package.id in {"carlife-fullscreen", "steering-key-enhance", "ok-trip-reset", "carlife-autoconnect", "bench-console", "favw-tencent-mycar-fix", "sysmon"}:
         run(sys.executable, "-B", directory / "verify_package.py", work / package.filename)
     return work / package.filename
 
