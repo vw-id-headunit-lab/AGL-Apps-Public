@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "doorlight",
+  "name": "门开灯效联动",
+  "author": {
+    "name": "qdlrc"
+  },
+  "version": "1.0.0",
+  "supported_system_versions": [
+    "2995",
+    "3001"
+  ],
+  "type": "daemon",
+  "enabled": true,
+  "autostart": false,
+  "entrypoint": "run.sh",
+  "cleanup_entrypoint": "cleanup.sh",
+  "priority": 60,
+  "ready": {
+    "type": "file",
+    "stable_sec": 1
+  },
+  "restart": {
+    "policy": "on-unexpected-exit",
+    "max_retries": 2,
+    "backoff_sec": [
+      3,
+      10
+    ]
+  },
+  "start_timeout_sec": 240,
+  "stop_timeout_sec": 20,
+  "settings_apply": "live",
+  "settings": [
+    {
+      "key": "left-enabled",
+      "type": "boolean",
+      "label": "左门亮灯",
+      "description": "左前或左后门打开时，点亮左侧红色灯效（60）；关闭后左门单独开不亮",
+      "default": true
+    },
+    {
+      "key": "right-enabled",
+      "type": "boolean",
+      "label": "右门亮灯",
+      "description": "右前或右后门打开时，点亮右侧红色灯效（62）；关闭后右门单独开不亮",
+      "default": true
+    },
+    {
+      "key": "both-enabled",
+      "type": "boolean",
+      "label": "双门中红",
+      "description": "左右两侧同时开门时，改亮中间红色灯效（64）；关闭后双门同时开不亮",
+      "default": true
+    }
+  ],
+  "sponsor": {
+    "developer": "qdlrc",
+    "qr_code_url": "https://raw.githubusercontent.com/qdlrc/agl-apps-assets/main/sponsor.png",
+    "message": "自愿赞赏，感谢支持！"
+  }
+}

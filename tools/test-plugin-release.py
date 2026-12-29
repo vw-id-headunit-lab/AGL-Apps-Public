@@ -412,6 +412,35 @@ class TencentMyCarReleaseTest(unittest.TestCase):
             self.assertNotIn(package.id, release.HOSTED_FIRMWARE_PLUGINS | release.SELF_HOSTED_PLUGINS)
 
 
+class DoorlightReleaseTest(unittest.TestCase):
+    def test_version_bump_builds_and_verifies_without_firmware(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            directory = root / "plugins/doorlight"
+            shutil.copytree(release.ROOT / "plugins/doorlight", directory)
+            manifest_path = directory / "manifest.json"
+            manifest = json.loads(manifest_path.read_text())
+            manifest["version"] = "1.0.1"
+            manifest_path.write_text(json.dumps(manifest))
+            row = [manifest["id"], "门开灯效联动", "界面增强", "1.0.0", "theme", "开门灯效联动", "支持2995、3001"]
+            descriptor = {"id": manifest["id"], "version": "1.0.0", "type": "bettermeb"}
+            package = release.Package(row, directory / "plugin.json", descriptor, manifest)
+            output = root / "artifacts"
+            with patch.object(release, "ROOT", root), \
+                    patch.object(release, "catalog", return_value=([row], [package])), \
+                    patch.object(release, "releases", return_value={}), \
+                    patch.object(release, "git_has", return_value=False), \
+                    patch.dict(os.environ, {"AGL_FIRMWARE_ROOT": "", "JAVA_HOME": ""}), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                release.prepare("test/fixture", output, "hosted")
+                self.assertFalse(release.needs_hosted_firmware())
+            archive = output / "doorlight-1.0.1.tar.gz"
+            digest = package.validate_archive(archive.read_bytes())
+            self.assertEqual(archive.with_name(archive.name + ".sha256").read_bytes(),
+                             release.checksum(digest, archive.name))
+            self.assertNotIn(package.id, release.HOSTED_FIRMWARE_PLUGINS | release.SELF_HOSTED_PLUGINS)
+
+
 class ReferencedReleaseTest(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

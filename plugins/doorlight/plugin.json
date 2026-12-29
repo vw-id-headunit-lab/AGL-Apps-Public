@@ -1,0 +1,23 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "doorlight",
+  "version": "1.0.0",
+  "type": "bettermeb",
+  "author": {
+    "name": "qdlrc",
+    "url": "https://github.com/qdlrc"
+  },
+  "sponsor": {
+    "developer": "qdlrc",
+    "qr_code_url": "https://raw.githubusercontent.com/qdlrc/agl-apps-assets/main/sponsor.png",
+    "message": "自愿赞赏，感谢支持！"
+  },
+  "supportedSystemVersions": [
+    "2995",
+    "3001"
+  ],
+  "sha256": "0d9234cceca60d63b94eb61f6001dcd2c95fbd8073fb2e6fd0741daa30b5b1d9",
+  "downloadUrl": "https://api.github.com/repos/qdlrc/AGL-Apps-Public/contents/packages/doorlight-1.0.0.tar.gz?ref=c47ca19c002ffb5e047bc062ffe425ce2beb959c",
+  "releaseAssetId": 965682718
+}
