@@ -373,9 +373,39 @@ jobs:
           retention-days: 14
           compression-level: 0
 
+  idlight-steady-074:
+    name: Build 一抹绿 for SW2995
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check catalog, package contract and shell entrypoints
+        run: |
+          python3 tools/plugin-release.py check-catalog
+          python3 -B -m unittest discover -s plugins/idlight-steady-074/tests -v
+          for script in plugins/idlight-steady-074/run.sh plugins/idlight-steady-074/cleanup.sh; do sh -n "$script"; done
+      - name: Build and verify installable package
+        run: |
+          python3 -B plugins/idlight-steady-074/build.py --output "$RUNNER_TEMP/idlight-build"
+          python3 -B plugins/idlight-steady-074/verify_package.py "$RUNNER_TEMP/idlight-build/"*.tar.gz
+      - uses: actions/upload-artifact@v7
+        with:
+          name: idlight-steady-074-sw2995
+          path: |
+            ${{ runner.temp }}/idlight-build/*.tar.gz
+            ${{ runner.temp }}/idlight-build/*.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: [build, smartlight, nsport, carlife, steering, ok-trip-reset, carlife-autoconnect, bench-console, favw-tencent-mycar-fix]
+    needs: [build, smartlight, nsport, carlife, steering, ok-trip-reset, carlife-autoconnect, bench-console, favw-tencent-mycar-fix, idlight-steady-074]
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

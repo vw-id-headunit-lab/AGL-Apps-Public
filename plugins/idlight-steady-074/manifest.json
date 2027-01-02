@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "idlight-steady-074",
+  "name": "一抹绿",
+  "version": "0.7.15",
+  "author": {
+    "name": "嘟嘟和兴兴（mountain彡）"
+  },
+  "supported_system_versions": [
+    "2995"
+  ],
+  "type": "daemon",
+  "enabled": true,
+  "autostart": false,
+  "entrypoint": "run.sh",
+  "cleanup_entrypoint": "cleanup.sh",
+  "ready": {
+    "type": "file",
+    "stable_sec": 1
+  },
+  "restart": {
+    "policy": "never",
+    "max_retries": 0,
+    "backoff_sec": []
+  },
+  "start_timeout_sec": 30,
+  "stop_timeout_sec": 65
+}
