@@ -252,6 +252,7 @@ def build(package, output):
     args = {
         "http-gateway-patch": [],
         "steering-key-enhance": [],
+        "idlight-steady-074": [],
         "ok-trip-reset": [],
         "carlife-autoconnect": [],
         "favw-tencent-mycar-fix": [],
@@ -301,6 +302,10 @@ def build(package, output):
         for name in ("run.sh", "cleanup.sh", "manager/common.sh", "manager/install.sh",
                      "manager/restore.sh", "manager/manager.sh"):
             run("sh", "-n", directory / name)
+    if package.id == "idlight-steady-074":
+        run(sys.executable, "-B", "-m", "unittest", "discover", "-s", directory / "tests", "-v")
+        for name in ("run.sh", "cleanup.sh"):
+            run("sh", "-n", directory / name)
     work = output / "build"
     run(sys.executable, directory / "build.py", *args[package.id], "--output", work)
     if package.id == "auto-day-night":
@@ -312,7 +317,7 @@ def build(package, output):
     if package.id == "ble-tpms":
         run(sys.executable, directory / "tools/verify_package.py", work / package.filename,
             "--report", work / "package-verification.json")
-    if package.id in {"carlife-fullscreen", "steering-key-enhance", "ok-trip-reset", "carlife-autoconnect", "bench-console", "favw-tencent-mycar-fix"}:
+    if package.id in {"carlife-fullscreen", "steering-key-enhance", "ok-trip-reset", "carlife-autoconnect", "bench-console", "favw-tencent-mycar-fix", "idlight-steady-074"}:
         run(sys.executable, "-B", directory / "verify_package.py", work / package.filename)
     return work / package.filename
 

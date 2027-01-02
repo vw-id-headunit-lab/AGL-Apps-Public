@@ -1,0 +1,13 @@
+{
+  "manifestVersion": 2,
+  "apiVersion": 2,
+  "id": "idlight-steady-074",
+  "version": "0.7.14",
+  "type": "bettermeb",
+  "author": {
+    "name": "嘟嘟和兴兴（mountain彡）"
+  },
+  "supportedSystemVersions": [
+    "2995"
+  ]
+}
